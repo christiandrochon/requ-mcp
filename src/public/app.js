@@ -21,7 +21,7 @@ document.addEventListener('alpine:init', function () {
 
   // Tabs a deep link may name (/projects/<slug>/<tab>/...). 'global' is "/".
   var ROUTE_TABS = ['overview', 'requirements', 'adrs', 'stories', 'screens', 'coverage',
-    'traceability', 'components', 'vcs', 'scenarios', 'versions', 'audit', 'access'];
+    'traceability', 'components', 'vcs', 'scenarios', 'versions', 'glossaire', 'audit', 'access'];
 
   Alpine.data('requApp', function () {
     return {
@@ -2299,7 +2299,7 @@ document.addEventListener('alpine:init', function () {
        * dir=1 → next, dir=-1 → prev, dir=-999 → first, dir=999 → last.
        */
       shiftFocus(dir) {
-        var tabs = ['overview', 'requirements', 'adrs', 'stories', 'screens', 'coverage', 'traceability', 'components', 'vcs', 'scenarios', 'versions'];
+        var tabs = ['overview', 'requirements', 'adrs', 'stories', 'screens', 'coverage', 'traceability', 'components', 'vcs', 'scenarios', 'versions', 'glossaire'];
         if (this.projects.length > 1) tabs.unshift('global');
         // The last two tabs exist only for the roles that may open them, so the
         // arrow-key ring has to match what is actually rendered.
