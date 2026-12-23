@@ -286,6 +286,7 @@
         {id:'vcs',          label:'VCS'},
         {id:'scenarios',    label:'Scenarios'},
         {id:'versions',     label:'Versions'},
+        {id:'glossaire',    label:'Glossaire'},
       ].concat(
         can('audit:read') ? [{id:'audit',  label:'Audit'}]  : [],
         canSeeAccess()    ? [{id:'access', label:'Access'}] : []
@@ -2440,6 +2441,72 @@
             </div>
           </template>
         </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           GLOSSAIRE TAB — what each kind of record is, what it does,
+           and in which order they are written. Static content.
+      ═══════════════════════════════════════════════════════════════ -->
+      <div id="panel-glossaire" role="tabpanel" aria-labelledby="tab-glossaire" tabindex="0" x-show="tab === 'glossaire'" class="tab-panel space-y-6" lang="fr">
+
+        <section class="bg-white border border-slate-200 rounded-xl p-6">
+          <h2 class="text-lg font-semibold text-slate-800 mb-1">Dans quel ordre on avance</h2>
+          <p class="text-sm text-slate-500 mb-4">Chaque étape s'appuie sur la précédente. On peut revenir en arrière à tout moment, mais on ne saute pas une étape sans raison.</p>
+          <ol class="list-decimal pl-6 space-y-2 text-sm text-slate-700">
+            <li><strong>Exigence</strong> : on écrit le besoin (ce que l'application doit faire, et pourquoi).</li>
+            <li><strong>Critères d'acceptation</strong> : on dit à quoi on reconnaîtra que l'exigence est remplie.</li>
+            <li><strong>Histoire utilisateur</strong> : on découpe l'exigence en morceaux livrables, racontés du point de vue de celui qui s'en sert.</li>
+            <li><strong>ADR</strong> (seulement si un choix structurant se présente) : on écrit la décision technique, les options écartées et pourquoi.</li>
+            <li><strong>Écran</strong> (si l'histoire a une interface) : on décrit ou on dessine l'écran qui la porte.</li>
+            <li><strong>Scénario</strong> : on écrit l'exemple concret qui servira de test (Étant donné… Quand… Alors…).</li>
+            <li><strong>Branche puis demande de fusion</strong> : le code est écrit à part, puis proposé pour entrer dans la branche principale.</li>
+            <li><strong>Exécution</strong> : les scénarios sont joués ; leur résultat (réussi, échoué) est enregistré.</li>
+            <li><strong>Couverture et traçabilité</strong> : on vérifie que chaque exigence a ses histoires, ses scénarios et des exécutions réussies.</li>
+            <li><strong>Version</strong> : on fige l'état de l'ensemble pour pouvoir le comparer plus tard.</li>
+          </ol>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-xl p-6">
+          <h2 class="text-lg font-semibold text-slate-800 mb-4">Ce que contient requ</h2>
+          <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+            <div><dt class="font-semibold text-slate-800">Projet</dt><dd class="text-slate-600">L'application suivie (par exemple Lyra). Tout le reste lui appartient.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Composant</dt><dd class="text-slate-600">Une grande partie de l'application (l'API, l'interface, le moteur musical…). Sert à ranger les exigences.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Exigence (REQ-…)</dt><dd class="text-slate-600">Un besoin à satisfaire, écrit en une phrase claire, avec sa priorité. C'est la référence : si ce n'est pas une exigence, ce n'est pas demandé.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Critère d'acceptation</dt><dd class="text-slate-600">Une condition vérifiable attachée à une exigence ou à une histoire. « Ça marche » n'en est pas un ; « le fichier exporté s'ouvre dans MuseScore 4.7 » en est un.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Histoire utilisateur</dt><dd class="text-slate-600">« En tant que compositeur, je veux…, afin de… ». Un morceau d'exigence assez petit pour être livré d'un coup. Elle peut être dépréciée puis restaurée, jamais perdue.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Cas d'utilisation</dt><dd class="text-slate-600">La suite complète d'étapes d'un utilisateur pour atteindre un but (ouvrir, composer, écouter, exporter). requ n'en fait pas une fiche à part : un cas d'utilisation se lit à travers ses histoires et leurs scénarios, dans l'ordre.</dd></div>
+            <div><dt class="font-semibold text-slate-800">ADR (onglet Decisions)</dt><dd class="text-slate-600">« Architecture Decision Record » : la trace d'une décision technique importante. Contexte, options comparées, choix, conséquences. Statut : proposée, acceptée, ou remplacée par une plus récente.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Écran</dt><dd class="text-slate-600">Une page de l'interface, reliée aux histoires qu'elle sert. requ signale les écrans devenus obsolètes quand une histoire change.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Scénario</dt><dd class="text-slate-600">Un exemple concret écrit en langage Gherkin : <em>Étant donné</em> une situation, <em>Quand</em> on agit, <em>Alors</em> on observe tel résultat. Il sert à la fois de spécification et de test automatique.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Plan de scénario</dt><dd class="text-slate-600">Un scénario joué plusieurs fois avec un tableau d'exemples (une ligne = une exécution).</dd></div>
+            <div><dt class="font-semibold text-slate-800">Exécution</dt><dd class="text-slate-600">Le résultat d'un passage des tests sur un scénario : réussi, échoué, ignoré, avec la date. C'est la preuve, pas la promesse.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Couverture</dt><dd class="text-slate-600">La part des exigences qui ont des scénarios, et des scénarios qui passent. L'onglet montre aussi les trous : exigences sans histoire, histoires sans scénario.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Traçabilité</dt><dd class="text-slate-600">Le fil qui relie, dans les deux sens : exigence → histoires → scénarios → exécutions → branche et demande de fusion.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Phase</dt><dd class="text-slate-600">Une étape du projet (un lot de travail). On y range les exigences à traiter ensemble ; une seule phase est active.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Version</dt><dd class="text-slate-600">Une photo figée de toutes les exigences à un moment donné. On peut la verrouiller et comparer deux versions.</dd></div>
+            <div><dt class="font-semibold text-slate-800">VCS : branche et demande de fusion</dt><dd class="text-slate-600">Les liens vers le code : la branche où le travail est fait, et la demande de fusion (« pull request ») qui le propose à la branche principale.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Audit</dt><dd class="text-slate-600">Le journal de qui a modifié quoi et quand.</dd></div>
+          </dl>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-xl p-6">
+          <h2 class="text-lg font-semibold text-slate-800 mb-1">Ce qu'on fait en ce moment dans Lyra</h2>
+          <p class="text-sm text-slate-500 mb-4">Les outils et étapes utilisés autour de requ, du besoin jusqu'à l'écoute.</p>
+          <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+            <div><dt class="font-semibold text-slate-800">Les quatre règles</dt><dd class="text-slate-600">Les règles du compositeur inscrites dans requ comme exigences : elles priment sur tout le reste.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Agent et contrat d'agent</dt><dd class="text-slate-600">Un assistant spécialisé (développeur, QA, données…) reçoit une tâche écrite : état vérifié, objectif, livrable, interdits, conditions de fin. Il ne reçoit jamais « fais ce qu'on a dit ».</dd></div>
+            <div><dt class="font-semibold text-slate-800">Worktree</dt><dd class="text-slate-600">Une copie de travail séparée du dépôt, une par chantier, pour ne jamais mélanger deux travaux en cours.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Garde-fous et registre des règles</dt><dd class="text-slate-600">Les contrôles automatiques au commit (messages, commentaires obligatoires, pas de secret…) et la liste des règles tirées d'erreurs passées.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Contrôles locaux</dt><dd class="text-slate-600">La série de vérifications lancée sur ce PC après chaque envoi de branche. Ils remplacent toute intégration continue hébergée.</dd></div>
+            <div><dt class="font-semibold text-slate-800">SonarQube local</dt><dd class="text-slate-600">L'analyse de qualité du code (défauts, duplications, failles probables), lancée sur ce PC ; on regarde les nouveaux problèmes apportés par la branche.</dd></div>
+            <div><dt class="font-semibold text-slate-800">QA et sécurité</dt><dd class="text-slate-600">Vérification indépendante d'un lot terminé : la QA contrôle les critères d'acceptation, la sécurité cherche les failles. Une fois par lot complet.</dd></div>
+            <div><dt class="font-semibold text-slate-800">GitHub et Forgejo</dt><dd class="text-slate-600">GitHub héberge le code et les demandes de fusion. Forgejo (port 3010) est le même genre d'outil installé sur ce PC, avec tickets et tableau kanban.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Tri avant écoute</dt><dd class="text-slate-600">Avant qu'un morceau généré soit écouté, des contrôles automatiques à seuils figés écartent ce qui est faux (par exemple une basse qui joue une note absente des guitares). Seul ce qui passe arrive au compositeur.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Exception de passage</dt><dd class="text-slate-600">Un passage précis d'un morceau que le compositeur a accepté explicitement malgré un contrôle du tri. On ne fait qu'en ajouter, jamais en retirer.</dd></div>
+            <div><dt class="font-semibold text-slate-800">Paquet d'écoute et verdict</dt><dd class="text-slate-600">Le fichier audio validé par le tri, donné à écouter avec le tableau de forme ; le verdict du compositeur devient une règle dans « ce qui marche ».</dd></div>
+            <div><dt class="font-semibold text-slate-800">Cahier des charges d'un morceau</dt><dd class="text-slate-600">La liste, triée par importance, de ce qu'un morceau doit contenir (groove, mélodie…), tirée de la mesure de la discothèque du compositeur et de ses verdicts. Point de départ du module de génération.</dd></div>
+          </dl>
+        </section>
       </div>
 
       <!-- ═══════════════════════════════════════════════════════════
